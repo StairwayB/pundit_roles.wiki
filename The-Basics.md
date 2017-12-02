@@ -94,12 +94,11 @@ end
 The `authorize!` method will update some instance variables with the permitted attributes and associations for the current user. These are:
 * `@pundit_primary_permissions`
 * `@pundit_association_permissions`
-* `@formatted_attribute_lists`
+* `@pundit_attribute_lists`
 * `@pundit_permitted_associations`
 
 Of these, the last two are the most useful. However, since these are complex hashes containing potentially hundreds of attributes, helper methods are available to access specific parts of it. The most commonly used would be:
-* `permitted_show_attributes`, which contains the attributes of both the primary model and it's associations which the `current_user` can view (i.e. the 'show' attributes).
-* `permitted_create_attributes`, which contains the attributes of both the primary model and it's associations which the `current_user` can create.
-* `permitted_update_attributes`, which contains the attributes of both the primary model and it's associations which the `current_user` can update.
+* `permitted_show_attributes`, `permitted_create_attributes` and `permitted_update_attributes`, which can be used to get the permitted attributes for each type of action.
+* `permitted_show_associations`, `permitted_create_associations` and `permitted_update_associations`, which can be used to get the permitted associations for each type of action. 
 
 The rest of the selector helpers can be found in the [Helper Methods Wiki page](#temp).
