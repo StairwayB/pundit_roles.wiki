@@ -16,7 +16,7 @@ end
 PunditRoles goes through the requested associations recursively and calls their respective policies. Once it's done, it
 will update the various instance variables with the results. You may use the [helper methods](#temp) to render the results.
 
-**Important** 
+#### *Important*
 
 * Only the **primary** model is authorized, meaning that PunditRoles will not run the 
 query methods(i.e. `allow :correct_user, ...`) or the conditional methods of the roles in associated policies!
