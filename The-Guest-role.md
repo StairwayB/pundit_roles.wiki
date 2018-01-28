@@ -25,7 +25,7 @@ class UserPolicy < ApplicationPolicy
 end
 ```
 
-**Important** 
+#### *Important*
 
 * The `:guest` role is exclusionary by default, meaning it cannot be merged
 with other roles. It is also the first role that is evaluated, and if the user is a `:guest`, it will return the guest
