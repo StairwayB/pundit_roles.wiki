@@ -1,5 +1,3 @@
-#### This wiki page is not yet applicable in version 0.5.1, it's here for a future release.
-
 ### Defining policies
 
 If you're reading this, you should be already familiar with [Pundit](https://github.com/elabs/pundit), but if not, policies are defined under `app/policies`, they should be named as the model class suffixed with _Policy_, ex: `PostPolicy`. 
@@ -71,11 +69,11 @@ class UserPolicy < ApplicationPolicy
 
 end
 ```
-* How scopes work can be found in the [Scopes Wiki page](#temp)
-* How associations work can be found in the [Associations Wiki page](#temp)
-* PunditRoles has a built-in `:guest` role for users who are not logged in. Read more about it on the [Guest Role Wiki](#temp)
+* How scopes work can be found in the [Scopes Wiki page](https://github.com/StairwayB/pundit_roles/wiki/Defining-scopes-for-roles)
+* How associations work can be found in the [Authorizing Associations Wiki page](https://github.com/StairwayB/pundit_roles/wiki/Authorizing-Associations)
+* PunditRoles has a built-in `:guest` role for users who are not logged in. Read more about it on the [Guest Role Wiki](https://github.com/StairwayB/pundit_roles/wiki/The-Guest-role)
 
-In this example, the `:correct_user` role has fewer attributes and associations defined than the `:regular_user` role. This is because roles are not exclusionary. Users may have one role, or they may have multiple roles in the context of the model they are trying to access. You may find out more about this in the [Defining Roles Wiki](#temp) 
+In this example, the `:correct_user` role has fewer attributes and associations defined than the `:regular_user` role. This is because roles are not exclusionary. Users may have one role, or they may have multiple roles in the context of the model they are trying to access. You may find out more about this in the [Defining Roles Wiki](https://github.com/StairwayB/pundit_roles/wiki/Defining-roles) 
 
 ### Using it in the controller
 
@@ -101,4 +99,4 @@ Of these, the last two are the most useful. However, since these are complex has
 * `permitted_show_attributes`, `permitted_create_attributes` and `permitted_update_attributes`, which can be used to get the permitted attributes for each type of action.
 * `permitted_show_associations`, `permitted_create_associations` and `permitted_update_associations`, which can be used to get the permitted associations for each type of action. 
 
-The rest of the selector helpers can be found in the [Helper Methods Wiki page](#temp).
+The rest of the selector helpers can be found in the [Helper Methods Wiki page](https://github.com/StairwayB/pundit_roles/wiki/Helper-methods).
