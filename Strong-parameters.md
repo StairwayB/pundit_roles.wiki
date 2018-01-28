@@ -11,8 +11,13 @@ def create
   end
 end
 
+# update also works for associated models
 def update
-
+  user = User.where(id: params[:id]).includes([:followers, {posts: [:comments]}]).first
+  authorize!(user, associations: [:followers, {posts: [:comments]}])
+  if user.update!(update_params)
+    render jsonapi: user, include: permitted_show_associations, fields: permitted_show_attributes
+  end
 end
 
 private
