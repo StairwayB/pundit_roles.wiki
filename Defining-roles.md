@@ -1,5 +1,3 @@
-#### This wiki page is not yet applicable in version 0.5.1, it's here for a future release.
-
 ## Defining roles
 
 Roles are defined with the `role` method. It receives the name of the role as it's first argument and the
@@ -39,4 +37,32 @@ Roles have two defining characteristics:
 But since the name of the role is just the conditional method for the role,
 without the '?' question mark, it is encouraged to inherit from an `ApplicationPolicy`, 
 and define common `role` conditionals there. 
-* If a `user` fulfills the conditionals of multiple roles, then the attributes and associations returned from the policy are the result of the merging of those roles. 
+* If a `user` fulfills the conditionals of multiple roles, then the attributes and associations returned from the policy are the result of the merging of those roles. Example below.
+
+### Users with multiple roles
+
+```ruby
+role :regular_user,
+     attributes: {
+       show: %i(username name avatar)
+     }
+
+role :correct_user,
+     attributes: {
+       show: %i(email phone_number)
+     }
+
+role :admin_user,
+     attributes: {
+       show: %i(email is_admin)
+     }
+```
+
+Here, a user which fulfills the `admin_user` condition trying to access it's own model, would receive the 
+attributes and associations of all three roles, without any duplicates, meaning the `permitted_show_attributes` would look like: 
+```ruby
+[:username, :name, :avatar, :email, :phone_number, :is_admin]
+```
+
+If the user is an `admin`, but is not a `correct_user`, it will not receive the `phone_number` attribute,
+because that is unique to `correct_user` and vice versa.
