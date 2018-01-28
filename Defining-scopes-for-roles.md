@@ -34,7 +34,7 @@ The `policy_scope!` method returns the scope for the role, or raises `Pundit::No
 ```ruby
 def index
   @users = policy_scope!(User.all)
-  permitted = authorize! @users
-  render jsonapi: @users, fields: {users: permitted[:attributes][:show]}
+  authorize! @users
+  render jsonapi: @users, fields: {users: permitted_show_attributes}
 end
 ```
