@@ -47,6 +47,7 @@ end
 5. [Defining scopes for roles](https://github.com/StairwayB/pundit_roles/wiki/Defining-scopes-for-roles)
 6. [Authorizing associations](https://github.com/StairwayB/pundit_roles/wiki/Authorizing-Associations)
 7. [Strong Parameters](https://github.com/StairwayB/pundit_roles/wiki/Strong-parameters)
+8. [Helper methods](https://github.com/StairwayB/pundit_roles/wiki/Helper-methods)
 
 ### Porting over from Pundit
 If you're already using Pundit, this gem should not conflict with any existing functionality. However, there
