@@ -1,4 +1,4 @@
-## Strong params
+## Strong parameters
 
 PunditRoles makes it easy to handle role-based strong params:
 
